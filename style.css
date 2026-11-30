@@ -39,16 +39,16 @@ body {
     align-items: center;
     gap: 10px;
 
-    font-size: 25px;
-    font-weight: 800;
+    font-size: 50px;
+    font-weight: 1000;
     color: #4f46e5;
 
     white-space: nowrap;
 }
 
 .logo img {
-    width: 60px;
-    height: 60px;
+    width: 120px;
+    height: 120px;
     object-fit: contain;
     flex-shrink: 0;
 }
