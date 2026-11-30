@@ -39,16 +39,16 @@ body {
     align-items: center;
     gap: 10px;
 
-    font-size: 100px;
-    font-weight: 1500;
+    font-size: 200px;
+    font-weight: 2000;
     color: #4f46e5;
 
     white-space: nowrap;
 }
 
 .logo img {
-    width: 200px;
-    height: 200px;
+    width: 250px;
+    height: 250px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -1241,32 +1241,4 @@ footer p {
     align-items: center;
     gap: 12px;
 }
-
-/* KMG College Logo - Size Fix */
-.navbar {
-    min-height: 90px;
-    height: auto;
-}
-
-.navbar .college-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.navbar .college-brand img {
-    width: 180px !important;
-    height: 70px !important;
-    max-width: none;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-.navbar .college-brand span {
-    font-size: 18px;
-    font-weight: 700;
-    color: #123b85;
-}
-
-
 
