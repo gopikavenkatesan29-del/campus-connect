@@ -1242,4 +1242,31 @@ footer p {
     gap: 12px;
 }
 
+/* KMG College Logo - Size Fix */
+.navbar {
+    min-height: 90px;
+    height: auto;
+}
+
+.navbar .college-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar .college-brand img {
+    width: 180px !important;
+    height: 70px !important;
+    max-width: none;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.navbar .college-brand span {
+    font-size: 18px;
+    font-weight: 700;
+    color: #123b85;
+}
+
+
 
