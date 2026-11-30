@@ -1210,3 +1210,22 @@ footer p {
     }
 
 }
+
+.college-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.college-brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.college-brand span {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
