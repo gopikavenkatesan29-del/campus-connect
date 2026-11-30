@@ -1229,3 +1229,17 @@ footer p {
     color: #ffffff;
 }
 
+/* KMG College Logo */
+.logo img {
+    width: 100px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
