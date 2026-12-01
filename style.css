@@ -1242,3 +1242,31 @@ footer p {
     gap: 12px;
 }
 
+/* KMG College Homepage Background */
+
+.hero {
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.65),
+            rgba(255, 255, 255, 0.65)
+        ),
+        url("college-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0;
+}
+
+/* Keep homepage text readable */
+
+.hero-content h1 {
+    color: #111827;
+}
+
+.hero-content .small-title {
+    color: #4338ca;
+}
+
+
+
