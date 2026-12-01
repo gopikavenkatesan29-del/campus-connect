@@ -85,6 +85,7 @@ button {
    HERO / COLLEGE BACKGROUND
 ===================================== */
 
+
 .hero {
     min-height: 650px;
     padding: 80px 8%;
@@ -96,11 +97,12 @@ button {
 
     background:
         linear-gradient(
-    rgba(255,255,255,0.20),
-    rgba(255,255,255,0.20)
-),
+            rgba(255,255,255,0.20),
+            rgba(255,255,255,0.20)
+        ),
         url("college-bg.jpg") center / cover no-repeat;
 }
+
 
 .hero-content {
     max-width: 650px;
