@@ -1,48 +1,87 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =========================
-    // REGISTRATION COUNTERS
-    // =========================
+    // =====================================
+    // KMG COLLEGE EVENT MANAGEMENT SYSTEM
+    // =====================================
 
-    let registeredStudents =
-        Number(localStorage.getItem("registeredStudents")) || 0;
+    const STORAGE_KEY = "kmgRegistrations";
 
-    let webCraftCount =
-        Number(localStorage.getItem("webCraftCount")) || 0;
+    const validEvents = [
+        "Web Craft",
+        "Tech Quiz",
+        "Cultural Fest"
+    ];
 
-    let quizCount =
-        Number(localStorage.getItem("quizCount")) || 0;
+    const form = document.getElementById("registrationForm");
 
-    let culturalCount =
-        Number(localStorage.getItem("culturalCount")) || 0;
+    // =====================================
+    // LOAD REGISTRATION DATA
+    // =====================================
 
+    function getRegistrations() {
 
-    // =========================
-    // UPDATE DASHBOARD
-    // =========================
+        try {
+            return JSON.parse(
+                localStorage.getItem(STORAGE_KEY)
+            ) || [];
+        } catch (error) {
+            console.error("Unable to load registrations", error);
+            return [];
+        }
+
+    }
+
+    let registrations = getRegistrations();
+
+    // =====================================
+    // SAVE REGISTRATION DATA
+    // =====================================
+
+    function saveRegistrations() {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(registrations)
+        );
+
+    }
+
+    // =====================================
+    // UPDATE ADMIN DASHBOARD
+    // =====================================
 
     function updateDashboard() {
 
-        document.getElementById("studentCount").textContent =
-            registeredStudents;
+        const total = registrations.length;
 
-        document.getElementById("adminTotal").textContent =
-            registeredStudents;
+        const webCraft = registrations.filter(
+            item => item.event === "Web Craft"
+        ).length;
 
-        document.getElementById("webCraftCount").textContent =
-            webCraftCount;
+        const quiz = registrations.filter(
+            item => item.event === "Tech Quiz"
+        ).length;
 
-        document.getElementById("quizCount").textContent =
-            quizCount;
+        const cultural = registrations.filter(
+            item => item.event === "Cultural Fest"
+        ).length;
 
-        document.getElementById("culturalCount").textContent =
-            culturalCount;
+        document.getElementById("studentCount").textContent = total;
+
+        document.getElementById("adminTotal").textContent = total;
+
+        document.getElementById("webCraftCount").textContent = webCraft;
+
+        document.getElementById("quizCount").textContent = quiz;
+
+        document.getElementById("culturalCount").textContent = cultural;
+
     }
 
-
-    // =========================
+    // =====================================
     // SCROLL TO EVENTS
-    // =========================
+    // =====================================
 
     window.scrollToEvents = function () {
 
@@ -52,10 +91,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     };
 
-
-    // =========================
-    // SCROLL TO REGISTER
-    // =========================
+    // =====================================
+    // SCROLL TO REGISTRATION
+    // =====================================
 
     window.scrollToRegister = function () {
 
@@ -65,57 +103,76 @@ document.addEventListener("DOMContentLoaded", function () {
 
     };
 
-
-    // =========================
+    // =====================================
     // SELECT EVENT
-    // =========================
+    // =====================================
 
     window.selectEvent = function (eventName) {
 
-        document.getElementById("event").value = eventName;
+        const eventSelect = document.getElementById("event");
 
-        document.getElementById("register").scrollIntoView({
-            behavior: "smooth"
-        });
+        if (validEvents.includes(eventName)) {
+
+            eventSelect.value = eventName;
+
+        }
+
+        window.scrollToRegister();
 
     };
 
-
-    // =========================
+    // =====================================
     // CLOSE WELCOME POPUP
-    // =========================
+    // =====================================
 
     window.closePopup = function () {
 
-        document.getElementById("welcomePopup").style.display = "none";
+        const popup = document.getElementById("welcomePopup");
+
+        if (popup) {
+            popup.style.display = "none";
+        }
 
     };
 
-
-    // =========================
-    // SUCCESS POPUP
-    // =========================
+    // =====================================
+    // SUCCESS NOTIFICATION
+    // =====================================
 
     function showSuccessMessage(name, eventName) {
 
-        let message = document.createElement("div");
+        const message = document.createElement("div");
 
         message.className = "success-popup";
 
-        message.innerHTML = `
-            <div class="success-icon">✓</div>
+        const icon = document.createElement("div");
+        icon.className = "success-icon";
+        icon.textContent = "✓";
 
-            <div>
-                <strong>Registration Successful!</strong>
+        const content = document.createElement("div");
 
-                <p>
-                    ${name}, you are registered for
-                    <b>${eventName}</b>.
-                </p>
-            </div>
+        const heading = document.createElement("strong");
+        heading.textContent = "Registration Successful!";
 
-            <button onclick="this.parentElement.remove()">×</button>
-        `;
+        const paragraph = document.createElement("p");
+        paragraph.textContent =
+            name + ", you are registered for " + eventName + ".";
+
+        const closeButton = document.createElement("button");
+        closeButton.textContent = "×";
+        closeButton.type = "button";
+        closeButton.setAttribute("aria-label", "Close notification");
+
+        closeButton.addEventListener("click", function () {
+            message.remove();
+        });
+
+        content.appendChild(heading);
+        content.appendChild(paragraph);
+
+        message.appendChild(icon);
+        message.appendChild(content);
+        message.appendChild(closeButton);
 
         document.body.appendChild(message);
 
@@ -126,139 +183,135 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         }, 5000);
+
     }
 
-
-    // =========================
+    // =====================================
     // REGISTRATION FORM
-    // =========================
+    // =====================================
 
-    document
-        .getElementById("registrationForm")
-        .addEventListener("submit", function (event) {
+    if (form) {
+
+        form.addEventListener("submit", function (event) {
 
             event.preventDefault();
 
+            // GET STUDENT DETAILS
 
-            // Get form values
+            const name = document.getElementById("name").value.trim();
 
-            let name =
-                document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
 
-            let email =
-                document.getElementById("email").value.trim();
-
-            let department =
+            const department =
                 document.getElementById("department").value;
 
-            let selectedEvent =
+            const selectedEvent =
                 document.getElementById("event").value;
 
-
-            // =========================
             // VALIDATION
-            // =========================
 
-            if (name === "") {
-                alert("Please enter your name.");
+            if (!name) {
+                alert("Please enter your full name.");
                 return;
             }
 
-            if (email === "") {
-                alert("Please enter your email.");
+            if (!email) {
+                alert("Please enter your email address.");
                 return;
             }
 
-            if (department === "") {
+            const emailInput = document.getElementById("email");
+
+            if (!emailInput.checkValidity()) {
+                alert("Please enter a valid email address.");
+                return;
+            }
+
+            if (!department) {
                 alert("Please select your department.");
                 return;
             }
 
-            if (selectedEvent === "") {
-                alert("Please select an event.");
+            if (!validEvents.includes(selectedEvent)) {
+                alert("Please select a valid event.");
                 return;
             }
 
+            // PREVENT DUPLICATE REGISTRATION
+            // Same email cannot register twice for one event.
 
-            // =========================
-            // TOTAL REGISTRATION
-            // =========================
+            const alreadyRegistered = registrations.some(function (item) {
 
-            registeredStudents++;
-
-            localStorage.setItem(
-                "registeredStudents",
-                registeredStudents
-            );
-
-
-            // =========================
-            // EVENT REGISTRATION
-            // =========================
-
-            if (selectedEvent === "Web Craft") {
-
-                webCraftCount++;
-
-                localStorage.setItem(
-                    "webCraftCount",
-                    webCraftCount
+                return (
+                    item.email.toLowerCase() === email.toLowerCase() &&
+                    item.event === selectedEvent
                 );
+
+            });
+
+            if (alreadyRegistered) {
+
+                alert("You have already registered for this event.");
+
+                return;
 
             }
 
-            else if (selectedEvent === "Tech Quiz") {
+            // CREATE REGISTRATION RECORD
 
-                quizCount++;
+            const newRegistration = {
 
-                localStorage.setItem(
-                    "quizCount",
-                    quizCount
-                );
+                id: Date.now(),
+
+                name: name,
+
+                email: email,
+
+                department: department,
+
+                event: selectedEvent,
+
+                date: new Date().toLocaleString("en-IN")
+
+            };
+
+            // SAVE REGISTRATION
+
+            registrations.push(newRegistration);
+
+            try {
+
+                saveRegistrations();
+
+            } catch (error) {
+
+                registrations.pop();
+
+                alert("Unable to save registration. Please try again.");
+
+                return;
 
             }
 
-            else if (selectedEvent === "Cultural Fest") {
-
-                culturalCount++;
-
-                localStorage.setItem(
-                    "culturalCount",
-                    culturalCount
-                );
-
-            }
-
-
-            // =========================
             // UPDATE DASHBOARD
-            // =========================
 
             updateDashboard();
 
+            // SHOW SUCCESS MESSAGE
 
-            // =========================
-            // SUCCESS MESSAGE
-            // =========================
+            showSuccessMessage(name, selectedEvent);
 
-            showSuccessMessage(
-                name,
-                selectedEvent
-            );
-
-
-            // =========================
             // CLEAR FORM
-            // =========================
 
-            document
-                .getElementById("registrationForm")
-                .reset();
+            form.reset();
 
         });
 
+    }
 
-    // Load existing numbers
+    // =====================================
+    // INITIAL DASHBOARD LOAD
+    // =====================================
 
     updateDashboard();
 
