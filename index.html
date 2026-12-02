@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,6 +9,7 @@
 
     <title>KMG College | Event Management System</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
@@ -15,80 +17,58 @@
 
 <body>
 
-    <!-- Welcome Popup -->
+    <!-- WELCOME POPUP -->
     <div id="welcomePopup" class="welcome-popup">
-
         <div class="popup-box">
-
             <div class="popup-icon">🎓</div>
-
             <h2>Welcome to KMG College Events</h2>
-
             <p>
-                Welcome to K.M.G. College of Arts and Science.
-                Discover college events, participate in competitions
-                and showcase your talents.
+                Discover exciting events, participate in competitions
+                and create unforgettable memories.
             </p>
-
-            <button onclick="closePopup()">
-                Explore KMG Events →
-            </button>
-
+            <button onclick="closePopup()">Explore Events →</button>
         </div>
-
     </div>
 
-
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <nav class="navbar">
 
-        <div class="college-brand">
-
-            <img src="kmg_logo1.png"
-                 alt="KMG College Logo">
-
-            <span>KMG Events</span>
-
-        </div>
+        <a href="#home" class="college-brand">
+            <img src="kmg_logo1.png" alt="KMG College Logo">
+            <span>KMG College <small>Events</small></span>
+        </a>
 
         <div class="nav-links">
-
             <a href="#home">Home</a>
             <a href="#events">Events</a>
-            <a href="#about">About College</a>
+            <a href="#about">About</a>
             <a href="#register">Register</a>
             <a href="#contact">Contact</a>
             <a href="#admin">Admin</a>
-
         </div>
 
     </nav>
 
-
-    <!-- Hero Section -->
+    <!-- HERO -->
     <section id="home" class="hero">
 
         <div class="hero-content">
 
-            <p class="small-title">
-                WELCOME TO K.M.G. COLLEGE
-            </p>
+            <p class="small-title">WELCOME TO KMG COLLEGE</p>
 
             <h1>
                 Discover.
                 <span>Participate.</span>
-                Celebrate.
+                Create.
             </h1>
 
             <p class="hero-text">
-                Welcome to the KMG College Event Management System.
-                Discover technical, cultural and educational events,
-                register for competitions and showcase your talents.
-                Experience every college moment in one place.
+                Experience exciting technical, cultural and educational
+                events. Showcase your talents, compete with your peers
+                and create unforgettable student experiences.
             </p>
 
             <div class="hero-buttons">
-
                 <button onclick="scrollToEvents()" class="primary-btn">
                     Explore Events →
                 </button>
@@ -96,97 +76,68 @@
                 <button onclick="scrollToRegister()" class="secondary-btn">
                     Register Now
                 </button>
-
             </div>
 
             <div class="hero-highlights">
-
-                <div>
-                    <span>🎯</span>
-                    <strong>Compete</strong>
-                </div>
-
-                <div>
-                    <span>🏆</span>
-                    <strong>Showcase Talent</strong>
-                </div>
-
-                <div>
-                    <span>🤝</span>
-                    <strong>Connect</strong>
-                </div>
-
+                <div><span>🎯</span><strong>Compete</strong></div>
+                <div><span>🏆</span><strong>Showcase Talent</strong></div>
+                <div><span>🤝</span><strong>Connect</strong></div>
             </div>
 
         </div>
 
-
         <div class="hero-card">
-
             <div class="floating-icon">🎓</div>
-
-            <h3>KMG College Events</h3>
-
-            <p>
-                Technical • Cultural • Workshops • Competitions
-            </p>
+            <h3>KMG Campus Events</h3>
+            <p>Technical • Cultural • Workshops • Competitions</p>
 
             <div class="event-count">
-
-                <strong>10+</strong>
-                <span>Upcoming Events</span>
-
+                <strong>3</strong>
+                <span>Featured Events</span>
             </div>
-
         </div>
 
     </section>
 
-
-    <!-- Statistics -->
+    <!-- STATISTICS -->
     <section class="stats">
 
         <div>
-            <h2>10+</h2>
-            <p>College Events</p>
-        </div>
-
-        <div>
             <h2 id="studentCount">0</h2>
-            <p>Registered Students</p>
+            <p>Registrations</p>
         </div>
 
         <div>
-            <h2>20+</h2>
-            <p>Competitions</p>
+            <h2>3</h2>
+            <p>Featured Events</p>
+        </div>
+
+        <div>
+            <h2>4+</h2>
+            <p>Departments</p>
         </div>
 
         <div>
             <h2>100%</h2>
-            <p>Student Engagement</p>
+            <p>Student Participation</p>
         </div>
 
     </section>
 
-
-    <!-- Events Section -->
+    <!-- EVENTS -->
     <section id="events" class="section">
 
-        <p class="section-label">KMG COLLEGE ACTIVITIES</p>
+        <p class="section-label">WHAT'S HAPPENING</p>
 
-        <h2 class="section-title">
-            Upcoming College Events
-        </h2>
+        <h2 class="section-title">Upcoming Events</h2>
 
         <p class="section-description">
-            Explore technical, cultural, educational and
-            extracurricular activities organized at KMG College.
+            Explore technical, cultural and educational events at KMG College.
         </p>
-
 
         <div class="event-container">
 
-            <!-- Event 1 -->
+            <!-- EVENT 1 -->
             <div class="event-card">
 
                 <div class="event-image">
@@ -200,12 +151,12 @@
                     <h3>Web Craft</h3>
 
                     <p>
-                        Design creative and responsive websites
-                        and showcase your web development skills.
+                        Design creative and responsive websites and
+                        showcase your web development skills.
                     </p>
 
                     <div class="event-details">
-                        <span>📅 Update event date</span>
+                        <span>📅 28 Aug 2026</span>
                         <span>📍 Computer Lab</span>
                     </div>
 
@@ -214,15 +165,13 @@
                     </button>
 
                 </div>
-
             </div>
 
-
-            <!-- Event 2 -->
+            <!-- EVENT 2 -->
             <div class="event-card">
 
                 <div class="event-image">
-                    <img src="quiz.jpg" alt="Technical Quiz Event">
+                    <img src="quiz.jpg" alt="Technical Quiz">
                 </div>
 
                 <div class="event-content">
@@ -237,7 +186,7 @@
                     </p>
 
                     <div class="event-details">
-                        <span>📅 Update event date</span>
+                        <span>📅 30 Aug 2026</span>
                         <span>📍 Seminar Hall</span>
                     </div>
 
@@ -246,11 +195,9 @@
                     </button>
 
                 </div>
-
             </div>
 
-
-            <!-- Event 3 -->
+            <!-- EVENT 3 -->
             <div class="event-card">
 
                 <div class="event-image">
@@ -269,7 +216,7 @@
                     </p>
 
                     <div class="event-details">
-                        <span>📅 Update event date</span>
+                        <span>📅 5 Sep 2026</span>
                         <span>📍 Main Auditorium</span>
                     </div>
 
@@ -278,281 +225,199 @@
                     </button>
 
                 </div>
-
             </div>
 
         </div>
-
     </section>
 
-
-    <!-- About College -->
+    <!-- ABOUT -->
     <section id="about" class="about-section">
 
         <div class="about-text">
 
-            <p class="section-label">ABOUT OUR COLLEGE</p>
+            <p class="section-label">ABOUT THE PROJECT</p>
 
             <h2>
-                KMG College
-                <span>Events & Activities.</span>
+                Making Student Events
+                <span>Simple & Connected.</span>
             </h2>
 
             <p>
-                K.M.G. College of Arts and Science (Autonomous),
-                Gudiyattam, provides a platform for students to
-                develop their knowledge, creativity and talents.
+                KMG College Event Management System is a web-based
+                platform designed to help students discover upcoming
+                events and register easily.
             </p>
 
             <p>
-                This College Event Management System is designed
-                to bring college activities, competitions and
-                student registrations together in one platform.
+                Students can view event information, submit their
+                registration details and participate in college activities.
             </p>
 
         </div>
-
 
         <div class="features">
 
             <div class="feature">
                 <div class="feature-icon">🔍</div>
-                <h3>Discover Events</h3>
-                <p>Find upcoming college activities easily.</p>
+                <h3>Discover</h3>
+                <p>Find upcoming college events easily.</p>
             </div>
 
             <div class="feature">
                 <div class="feature-icon">📝</div>
-                <h3>Easy Registration</h3>
-                <p>Register for your favourite college events.</p>
+                <h3>Register</h3>
+                <p>Register for events through a simple form.</p>
             </div>
 
             <div class="feature">
                 <div class="feature-icon">🤝</div>
-                <h3>Student Participation</h3>
-                <p>Participate and connect with fellow students.</p>
+                <h3>Connect</h3>
+                <p>Participate and connect with students.</p>
             </div>
 
         </div>
-
     </section>
 
-
-    <!-- Registration -->
+    <!-- REGISTRATION -->
     <section id="register" class="section register-section">
 
-        <p class="section-label">JOIN KMG COLLEGE EVENTS</p>
+        <p class="section-label">JOIN AN EVENT</p>
 
-        <h2 class="section-title">
-            Student Event Registration
-        </h2>
+        <h2 class="section-title">Student Event Registration</h2>
 
         <p class="section-description">
-            Enter your details and register for your favourite event.
+            Enter your correct college and contact details.
+            All fields are compulsory.
         </p>
 
-
-        
-<form id="registrationForm">
-
-    <div class="input-group">
-        <label>Student Full Name *</label>
-        <input
-            type="text"
-            id="name"
-            placeholder="Enter your full name"
-            minlength="2"
-            maxlength="80"
-            pattern="[A-Za-z .'-]{2,80}"
-            autocomplete="name"
-            required>
-    </div>
-
-    <div class="input-group">
-        <label>College Register Number *</label>
-        <input
-            type="text"
-            id="registerNumber"
-            placeholder="Enter register number"
-            minlength="3"
-            maxlength="30"
-            pattern="[A-Za-z0-9/-]{3,30}"
-            required>
-    </div>
-
-    <div class="input-group">
-        <label>Phone Number *</label>
-        <input
-            type="tel"
-            id="phone"
-            placeholder="Enter 10-digit mobile number"
-            pattern="[6-9][0-9]{9}"
-            maxlength="10"
-            inputmode="numeric"
-            autocomplete="tel"
-            required>
-    </div>
-
-    <div class="input-group">
-        <label>Email Address *</label>
-        <input
-            type="email"
-            id="email"
-            placeholder="example@gmail.com"
-            maxlength="254"
-            autocomplete="email"
-            required>
-    </div>
-
-    <div class="input-group">
-        <label>Department *</label>
-        <select id="department" required>
-            <option value="">Select Department</option>
-            <option value="MCA">MCA</option>
-            <option value="MBA">MBA</option>
-            <option value="BCA">BCA</option>
-            <option value="BBA">BBA</option>
-            <option value="Other">Other</option>
-        </select>
-    </div>
-
-    <div class="input-group">
-        <label>Year of Study *</label>
-        <select id="studyYear" required>
-            <option value="">Select Year</option>
-            <option value="First Year">First Year</option>
-            <option value="Second Year">Second Year</option>
-            <option value="Third Year">Third Year</option>
-        </select>
-    </div>
-
-    <div class="input-group">
-        <label>Select Event *</label>
-        <select id="event" required>
-            <option value="">Select Event</option>
-            <option value="Web Craft">Web Craft</option>
-            <option value="Tech Quiz">Tech Quiz</option>
-            <option value="Cultural Fest">Cultural Fest</option>
-        </select>
-    </div>
-
-    <button type="submit" class="submit-btn">
-        Complete Registration →
-    </button>
-
-    <p id="formMessage" role="status"></p>
-
-</form>
-
+        <form id="registrationForm">
 
             <div class="input-group">
-
-                <label>Full Name</label>
-
+                <label for="name">Student Full Name *</label>
                 <input
                     type="text"
                     id="name"
                     placeholder="Enter your full name"
-                    required
-                >
-
+                    minlength="2"
+                    maxlength="80"
+                    pattern="[A-Za-z .'-]{2,80}"
+                    autocomplete="name"
+                    required>
             </div>
 
+            <div class="input-group">
+                <label for="registerNumber">College Register Number *</label>
+                <input
+                    type="text"
+                    id="registerNumber"
+                    placeholder="Enter your register number"
+                    minlength="3"
+                    maxlength="30"
+                    pattern="[A-Za-z0-9/-]{3,30}"
+                    required>
+            </div>
 
             <div class="input-group">
+                <label for="phone">Phone Number *</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter 10-digit mobile number"
+                    maxlength="10"
+                    pattern="[6-9][0-9]{9}"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    required>
+            </div>
 
-                <label>College Email Address</label>
-
+            <div class="input-group">
+                <label for="email">Email Address *</label>
                 <input
                     type="email"
                     id="email"
-                    placeholder="Enter your email"
-                    required
-                >
-
+                    placeholder="example@gmail.com"
+                    maxlength="254"
+                    autocomplete="email"
+                    required>
             </div>
 
-
             <div class="input-group">
-
-                <label>Department</label>
-
+                <label for="department">Department *</label>
                 <select id="department" required>
-
                     <option value="">Select Department</option>
-                    <option>MCA</option>
-                    <option>MBA</option>
-                    <option>BCA</option>
-                    <option>BBA</option>
-                    <option>Other</option>
-
+                    <option value="MCA">MCA</option>
+                    <option value="MBA">MBA</option>
+                    <option value="BCA">BCA</option>
+                    <option value="BBA">BBA</option>
+                    <option value="Other">Other</option>
                 </select>
-
             </div>
-
 
             <div class="input-group">
-
-                <label>Select Event</label>
-
-                <select id="event" required>
-
-                    <option value="">Select Event</option>
-                    <option>Web Craft</option>
-                    <option>Tech Quiz</option>
-                    <option>Cultural Fest</option>
-
+                <label for="studyYear">Year of Study *</label>
+                <select id="studyYear" required>
+                    <option value="">Select Year</option>
+                    <option value="First Year">First Year</option>
+                    <option value="Second Year">Second Year</option>
+                    <option value="Third Year">Third Year</option>
                 </select>
-
             </div>
 
+            <div class="input-group">
+                <label for="event">Select Event *</label>
+                <select id="event" required>
+                    <option value="">Select Event</option>
+                    <option value="Web Craft">Web Craft</option>
+                    <option value="Tech Quiz">Tech Quiz</option>
+                    <option value="Cultural Fest">Cultural Fest</option>
+                </select>
+            </div>
 
             <button type="submit" class="submit-btn">
                 Complete Registration →
             </button>
 
+            <p id="formMessage" role="status" aria-live="polite"></p>
+
         </form>
 
     </section>
 
-
-    <!-- Admin Dashboard -->
+    <!-- ADMIN DASHBOARD PLACEHOLDER -->
     <section id="admin" class="admin-section">
 
         <p class="section-label">ADMIN PANEL</p>
 
-        <h2 class="section-title">
-            KMG Event Management Dashboard
-        </h2>
+        <h2 class="section-title">Registration Dashboard</h2>
 
         <p class="section-description">
-            Monitor student registrations and event participation.
+            Registration statistics will be available to authorized
+            administrators after secure admin login is configured.
         </p>
-
 
         <div class="admin-cards">
 
             <div class="admin-card">
                 <span>👥</span>
-                <h3 id="adminTotal">0</h3>
+                <h3 id="adminTotal">—</h3>
                 <p>Total Registrations</p>
             </div>
 
             <div class="admin-card">
                 <span>💻</span>
-                <h3 id="webCraftCount">0</h3>
+                <h3 id="webCraftCount">—</h3>
                 <p>Web Craft</p>
             </div>
 
             <div class="admin-card">
                 <span>🧠</span>
-                <h3 id="quizCount">0</h3>
+                <h3 id="quizCount">—</h3>
                 <p>Tech Quiz</p>
             </div>
 
             <div class="admin-card">
                 <span>🎭</span>
-                <h3 id="culturalCount">0</h3>
+                <h3 id="culturalCount">—</h3>
                 <p>Cultural Fest</p>
             </div>
 
@@ -560,57 +425,44 @@
 
     </section>
 
-
-    <!-- Contact -->
+    <!-- CONTACT -->
     <section id="contact" class="contact-section">
 
         <p class="section-label">GET IN TOUCH</p>
 
-        <h2>Contact KMG Events</h2>
+        <h2>Have Questions?</h2>
 
         <p>
-            Have questions about college events or registration?
-            Contact the college event organizing team.
+            Contact your college event coordinator for event-related queries.
         </p>
 
         <div class="contact-info">
-
-            <div>
-                📍 K.M.G. College of Arts and Science,
-                Gudiyattam, Tamil Nadu.
-            </div>
-
-            <div>
-                📧 Contact your college event coordinator
-            </div>
-
+            <div>📧 Contact your college office</div>
+            <div>📞 Contact the event coordinator</div>
+            <div>📍 KMG College Campus</div>
         </div>
 
     </section>
 
-
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer>
 
         <div class="footer-logo">
-            KMG <span>Events</span>
+            KMG <span>College Events</span>
         </div>
 
-        <p>
-            College Event Management System
-        </p>
-
-        <p>
-            K.M.G. College of Arts and Science (Autonomous)
-        </p>
+        <p>Smart Event Management for Students</p>
 
         <p class="copyright">
-            © 2026 KMG Events | Developed by Gopika
+            © 2026 KMG College | Developed by Gopika
         </p>
 
     </footer>
 
+    <!-- SUPABASE LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+    <!-- CUSTOM JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
