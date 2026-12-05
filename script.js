@@ -102,6 +102,15 @@ document.addEventListener("DOMContentLoaded", function () {
     // =====================================
 
     // WELCOME POPUP EXPLORE BUTTON
+    window.closePopup = function () {
+
+    const popup = document.getElementById("welcomePopup");
+
+    if (popup) {
+        popup.style.display = "none";
+    }
+
+};
 
 window.exploreEvents = function () {
 
