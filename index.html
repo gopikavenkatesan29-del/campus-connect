@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -152,110 +151,200 @@
     </section>
 
     <!-- EVENTS -->
-    <section id="events" class="section">
+   
+    
+<!-- EVENTS -->
+<section id="events" class="section events-section">
 
-        <p class="section-label">WHAT'S HAPPENING</p>
+    <div class="events-heading">
+        <p class="section-label">DISCOVER YOUR INTEREST</p>
 
-        <h2 class="section-title">Upcoming Events</h2>
+        <h2 class="section-title">
+            Upcoming <span>Events</span>
+        </h2>
 
         <p class="section-description">
-            Explore technical, cultural and educational events at KMG College.
+            Explore technical, cultural and educational events
+            at KMG College. Choose your favourite event and participate.
         </p>
+    </div>
 
-        <div class="event-container">
+    <!-- EVENT SUMMARY -->
+    <div class="event-summary">
 
-            <!-- EVENT 1 -->
-            <div class="event-card">
-
-                <div class="event-image">
-                    <img src="webcraft.jpg" alt="Web Craft Event">
-                </div>
-
-                <div class="event-content">
-
-                    <span class="event-tag">TECHNICAL</span>
-
-                    <h3>Web Craft</h3>
-
-                    <p>
-                        Design creative and responsive websites and
-                        showcase your web development skills.
-                    </p>
-
-                    <div class="event-details">
-                        <span>📅 28 Aug 2026</span>
-                        <span>📍 Computer Lab</span>
-                    </div>
-
-                    <button onclick="selectEvent('Web Craft')">
-                        Register →
-                    </button>
-
-                </div>
-            </div>
-
-            <!-- EVENT 2 -->
-            <div class="event-card">
-
-                <div class="event-image">
-                    <img src="quiz.jpg" alt="Technical Quiz">
-                </div>
-
-                <div class="event-content">
-
-                    <span class="event-tag">QUIZ</span>
-
-                    <h3>Tech Quiz</h3>
-
-                    <p>
-                        Challenge yourself with exciting questions
-                        from computer science and technology.
-                    </p>
-
-                    <div class="event-details">
-                        <span>📅 30 Aug 2026</span>
-                        <span>📍 Seminar Hall</span>
-                    </div>
-
-                    <button onclick="selectEvent('Tech Quiz')">
-                        Register →
-                    </button>
-
-                </div>
-            </div>
-
-            <!-- EVENT 3 -->
-            <div class="event-card">
-
-                <div class="event-image">
-                    <img src="cultural.jpg" alt="Cultural Fest">
-                </div>
-
-                <div class="event-content">
-
-                    <span class="event-tag">CULTURAL</span>
-
-                    <h3>Cultural Fest</h3>
-
-                    <p>
-                        Celebrate creativity through music, dance,
-                        art and cultural performances.
-                    </p>
-
-                    <div class="event-details">
-                        <span>📅 5 Sep 2026</span>
-                        <span>📍 Main Auditorium</span>
-                    </div>
-
-                    <button onclick="selectEvent('Cultural Fest')">
-                        Register →
-                    </button>
-
-                </div>
-            </div>
-
+        <div class="summary-item">
+            <strong>03</strong>
+            <span>Featured Events</span>
         </div>
-    </section>
+
+        <div class="summary-item">
+            <strong>03</strong>
+            <span>Event Categories</span>
+        </div>
+
+        <div class="summary-item">
+            <strong>KMG</strong>
+            <span>College Campus</span>
+        </div>
+
+    </div>
+
+    <!-- EVENT CARDS -->
+    <div class="event-container premium-event-container">
+
+        <!-- EVENT 1 -->
+        <article class="event-card premium-event-card">
+
+            <div class="event-card-top">
+                <div class="event-icon technical-icon">
+                    &lt;/&gt;
+                </div>
+
+                <span class="event-tag technical-tag">
+                    TECHNICAL
+                </span>
+            </div>
+
+            <h3>Web Craft</h3>
+
+            <p class="event-description">
+                Design creative and responsive websites.
+                Showcase your web development skills,
+                creativity and innovative ideas.
+            </p>
+
+            <div class="event-divider"></div>
+
+            <div class="event-details">
+                <span>
+                    <strong>DATE</strong>
+                    To be announced
+                </span>
+
+                <span>
+                    <strong>VENUE</strong>
+                    KMG College
+                </span>
+            </div>
+
+            <div class="event-status">
+                <span class="status-dot"></span>
+                Event details to be announced
+            </div>
+
+            <button
+                type="button"
+                class="event-register-btn"
+                onclick="selectEvent('Web Craft')">
+                Register for Event <span>→</span>
+            </button>
+
+        </article>
+
+
+        <!-- EVENT 2 -->
+        <article class="event-card premium-event-card">
+
+            <div class="event-card-top">
+                <div class="event-icon quiz-icon">
+                    ?
+                </div>
+
+                <span class="event-tag quiz-tag">
+                    QUIZ
+                </span>
+            </div>
+
+            <h3>Tech Quiz</h3>
+
+            <p class="event-description">
+                Test your knowledge with exciting questions
+                from computer science, information technology
+                and the digital world.
+            </p>
+
+            <div class="event-divider"></div>
+
+            <div class="event-details">
+                <span>
+                    <strong>DATE</strong>
+                    To be announced
+                </span>
+
+                <span>
+                    <strong>VENUE</strong>
+                    KMG College
+                </span>
+            </div>
+
+            <div class="event-status">
+                <span class="status-dot"></span>
+                Event details to be announced
+            </div>
+
+            <button
+                type="button"
+                class="event-register-btn"
+                onclick="selectEvent('Tech Quiz')">
+                Register for Event <span>→</span>
+            </button>
+
+        </article>
+
+
+        <!-- EVENT 3 -->
+        <article class="event-card premium-event-card">
+
+            <div class="event-card-top">
+                <div class="event-icon cultural-icon">
+                    ♫
+                </div>
+
+                <span class="event-tag cultural-tag">
+                    CULTURAL
+                </span>
+            </div>
+
+            <h3>Cultural Fest</h3>
+
+            <p class="event-description">
+                Celebrate your talent and creativity through
+                music, dance, art and exciting cultural
+                performances.
+            </p>
+
+            <div class="event-divider"></div>
+
+            <div class="event-details">
+                <span>
+                    <strong>DATE</strong>
+                    To be announced
+                </span>
+
+                <span>
+                    <strong>VENUE</strong>
+                    KMG College
+                </span>
+            </div>
+
+            <div class="event-status">
+                <span class="status-dot"></span>
+                Event details to be announced
+            </div>
+
+            <button
+                type="button"
+                class="event-register-btn"
+                onclick="selectEvent('Cultural Fest')">
+                Register for Event <span>→</span>
+            </button>
+
+        </article>
+
+    </div>
+
+</section>
+
 
     <!-- ABOUT -->
     <section id="about" class="about-section">
