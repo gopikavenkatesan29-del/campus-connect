@@ -97,26 +97,38 @@ document.addEventListener("DOMContentLoaded", function () {
         window.scrollToRegister();
     };
 
-  
-// CLOSE WELCOME POPUP
-window.closePopup = function () {
-    const popup = document.getElementById("welcomePopup");
 
-    if (popup) {
-        popup.remove();
+    // =====================================
+    // WELCOME POPUP CONTROL
+    // =====================================
+
+    // Check whether the visitor already closed the popup
+    if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
+        const popup = document.getElementById("welcomePopup");
+
+        if (popup) {
+            popup.remove();
+        }
     }
 
-    document.body.style.overflow = "auto";
-};
+    // CLOSE WELCOME POPUP
+    window.closePopup = function () {
 
-// EXPLORE EVENTS BUTTON
-window.exploreEvents = function () {
+        const popup = document.getElementById("welcomePopup");
 
-    // Completely remove the welcome popup
-    window.closePopup();
+        sessionStorage.setItem("kmgWelcomeClosed", "yes");
 
-    // Scroll to Events section
-    setTimeout(function () {
+        if (popup) {
+            popup.remove();
+        }
+
+        document.body.style.overflow = "auto";
+    };
+
+    // EXPLORE EVENTS BUTTON
+    window.exploreEvents = function () {
+
+        window.closePopup();
 
         const eventsSection = document.getElementById("events");
 
@@ -126,9 +138,7 @@ window.exploreEvents = function () {
                 block: "start"
             });
         }
-
-    }, 300);
-};
+    };
 
 
     // =====================================
