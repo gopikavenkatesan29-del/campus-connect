@@ -101,13 +101,27 @@ document.addEventListener("DOMContentLoaded", function () {
     // CLOSE WELCOME POPUP
     // =====================================
 
-    window.closePopup = function () {
-        const popup = document.getElementById("welcomePopup");
+    // WELCOME POPUP EXPLORE BUTTON
 
-        if (popup) {
-            popup.style.display = "none";
+window.exploreEvents = function () {
+
+    // Close welcome popup
+    window.closePopup();
+
+    // Move to events section
+    setTimeout(function () {
+
+        const eventsSection = document.getElementById("events");
+
+        if (eventsSection) {
+            eventsSection.scrollIntoView({
+                behavior: "smooth"
+            });
         }
-    };
+
+    }, 200);
+
+};
 
     // =====================================
     // CONFETTI CELEBRATION
