@@ -1124,3 +1124,98 @@ footer p {
     }
 }
 
+
+/* PREMIUM HERO CARD */
+
+.premium-hero-card {
+    background: linear-gradient(145deg, #14243a, #081426);
+    border: 1px solid #b99a50;
+    border-radius: 22px;
+    padding: 30px;
+    color: white;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);
+    text-align: center;
+}
+
+.hero-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-label {
+    color: #e2bd61;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-star {
+    color: #e2bd61;
+    font-size: 24px;
+}
+
+.premium-hero-card .floating-icon {
+    font-size: 48px;
+    margin: 22px 0;
+}
+
+.premium-hero-card h3 {
+    color: #e2bd61;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.premium-hero-card p {
+    color: #c1cada;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.hero-divider {
+    height: 1px;
+    background: #39485d;
+    margin: 25px 0;
+}
+
+.hero-event-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.hero-event-stats .event-count {
+    background: #1b304b;
+    border: 1px solid #35445a;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.hero-event-stats .event-count strong {
+    display: block;
+    color: #e2bd61;
+    font-size: 27px;
+}
+
+.hero-event-stats .event-count span {
+    color: #c1cada;
+    font-size: 11px;
+}
+
+.hero-explore-btn {
+    display: block;
+    margin-top: 23px;
+    padding: 13px;
+    border-radius: 9px;
+    background: #d9b65b;
+    color: #101a2b;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-explore-btn:hover {
+    background: transparent;
+    color: #e2bd61;
+    outline: 1px solid #d9b65b;
+}
