@@ -1767,3 +1767,76 @@ footer p {
     }
 }
 
+
+/* FIX KMG POPUP LOGO SIZE AND MODAL ALIGNMENT */
+
+#welcomePopup {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 15px !important;
+    box-sizing: border-box !important;
+    overflow-y: auto;
+    z-index: 99999 !important;
+    background: rgba(7, 15, 32, 0.78) !important;
+    backdrop-filter: blur(7px);
+}
+
+#welcomePopup .popup-box {
+    width: 100% !important;
+    max-width: 450px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box !important;
+    margin: auto !important;
+    padding: 35px 30px !important;
+    position: relative;
+    text-align: center;
+    background: linear-gradient(145deg, #14213d, #0b1427) !important;
+    border: 1px solid #c49a3a !important;
+    border-radius: 22px !important;
+}
+
+#welcomePopup .popup-logo {
+    width: 85px !important;
+    height: 85px !important;
+    min-width: 85px !important;
+    max-width: 85px !important;
+    margin: 0 auto 18px !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    border-radius: 50% !important;
+    background: white !important;
+}
+
+#welcomePopup .popup-logo img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+}
+
+#welcomePopup .popup-box h2 {
+    color: white !important;
+    font-size: 25px;
+}
+
+#welcomePopup .popup-box p {
+    color: #d4dbea !important;
+}
+
+@media (max-width: 480px) {
+    #welcomePopup .popup-box {
+        padding: 30px 20px !important;
+    }
+}
