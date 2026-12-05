@@ -98,21 +98,27 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
 
-    // =====================================
-    // WELCOME POPUP CONTROL
-    // =====================================
+ 
+// =====================================
+// WELCOME POPUP CONTROL
+// =====================================
 
-    // Check whether the visitor already closed the popup
-    if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
-        const popup = document.getElementById("welcomePopup");
+// Check whether visitor already closed the popup
+if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
+    const popup = document.getElementById("welcomePopup");
 
-        if (popup) {
-            popup.remove();
-        }
+    if (popup) {
+        popup.remove();
     }
 
-   // CLOSE WELCOME POPUP
+    document.body.style.overflow = "auto";
+}
+
+// CLOSE WELCOME POPUP
 window.closePopup = function () {
+
+    sessionStorage.setItem("kmgWelcomeClosed", "yes");
+
     const popup = document.getElementById("welcomePopup");
 
     if (popup) {
@@ -124,6 +130,8 @@ window.closePopup = function () {
 
 // EXPLORE EVENTS BUTTON
 window.exploreEvents = function () {
+
+    sessionStorage.setItem("kmgWelcomeClosed", "yes");
 
     const popup = document.getElementById("welcomePopup");
 
@@ -141,9 +149,12 @@ window.exploreEvents = function () {
                 behavior: "smooth",
                 block: "start"
             });
-        }, 100);
+        }, 300);
+    } else {
+        console.error("Events section not found!");
     }
 };
+
 
     // =====================================
     // CONFETTI CELEBRATION
