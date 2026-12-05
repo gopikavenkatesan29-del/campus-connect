@@ -101,35 +101,28 @@ document.addEventListener("DOMContentLoaded", function () {
     // CLOSE WELCOME POPUP
     // =====================================
 
-    // WELCOME POPUP EXPLORE BUTTON
-    window.closePopup = function () {
-
+// CLOSE WELCOME POPUP
+window.closePopup = function () {
     const popup = document.getElementById("welcomePopup");
 
     if (popup) {
         popup.style.display = "none";
     }
-
 };
 
+// EXPLORE EVENTS BUTTON
 window.exploreEvents = function () {
 
-    // Close welcome popup
     window.closePopup();
 
-    // Move to events section
-    setTimeout(function () {
+    const eventsSection = document.getElementById("events");
 
-        const eventsSection = document.getElementById("events");
-
-        if (eventsSection) {
-            eventsSection.scrollIntoView({
-                behavior: "smooth"
-            });
-        }
-
-    }, 200);
-
+    if (eventsSection) {
+        eventsSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 };
 
     // =====================================
