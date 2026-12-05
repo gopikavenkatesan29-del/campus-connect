@@ -111,35 +111,39 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // CLOSE WELCOME POPUP
-    window.closePopup = function () {
+   // CLOSE WELCOME POPUP
+window.closePopup = function () {
+    const popup = document.getElementById("welcomePopup");
 
-        const popup = document.getElementById("welcomePopup");
+    if (popup) {
+        popup.remove();
+    }
 
-        sessionStorage.setItem("kmgWelcomeClosed", "yes");
+    document.body.style.overflow = "auto";
+};
 
-        if (popup) {
-            popup.remove();
-        }
+// EXPLORE EVENTS BUTTON
+window.exploreEvents = function () {
 
-        document.body.style.overflow = "auto";
-    };
+    const popup = document.getElementById("welcomePopup");
 
-    // EXPLORE EVENTS BUTTON
-    window.exploreEvents = function () {
+    if (popup) {
+        popup.remove();
+    }
 
-        window.closePopup();
+    document.body.style.overflow = "auto";
 
-        const eventsSection = document.getElementById("events");
+    const eventsSection = document.getElementById("events");
 
-        if (eventsSection) {
+    if (eventsSection) {
+        setTimeout(function () {
             eventsSection.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
             });
-        }
-    };
-
+        }, 100);
+    }
+};
 
     // =====================================
     // CONFETTI CELEBRATION
