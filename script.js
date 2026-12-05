@@ -99,20 +99,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
  
-// =====================================
+
+    // =====================================
 // WELCOME POPUP CONTROL
 // =====================================
-
-// Check whether visitor already closed the popup
-if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
-    const popup = document.getElementById("welcomePopup");
-
-    if (popup) {
-        popup.remove();
-    }
-
-    document.body.style.overflow = "auto";
-}
 
 // CLOSE WELCOME POPUP
 window.closePopup = function () {
@@ -128,10 +118,42 @@ window.closePopup = function () {
     document.body.style.overflow = "auto";
 };
 
-// EXPLORE EVENTS BUTTON
-window.exploreEvents = function () {
 
-    sessionStorage.setItem("kmgWelcomeClosed", "yes");
+// EXPLORE EVENTS BUTTON
+const exploreButton = document.getElementById("welcomeExploreBtn");
+
+if (exploreButton) {
+
+    exploreButton.addEventListener("click", function () {
+
+        sessionStorage.setItem("kmgWelcomeClosed", "yes");
+
+        const popup = document.getElementById("welcomePopup");
+
+        if (popup) {
+            popup.remove();
+        }
+
+        document.body.style.overflow = "auto";
+
+        const eventsSection = document.getElementById("events");
+
+        if (eventsSection) {
+            eventsSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        } else {
+            console.error("Events section not found!");
+        }
+
+    });
+
+}
+
+
+// CHECK PREVIOUS VISIT
+if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
 
     const popup = document.getElementById("welcomePopup");
 
@@ -140,21 +162,7 @@ window.exploreEvents = function () {
     }
 
     document.body.style.overflow = "auto";
-
-    const eventsSection = document.getElementById("events");
-
-    if (eventsSection) {
-        setTimeout(function () {
-            eventsSection.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        }, 300);
-    } else {
-        console.error("Events section not found!");
-    }
-};
-
+}
 
     // =====================================
     // CONFETTI CELEBRATION
