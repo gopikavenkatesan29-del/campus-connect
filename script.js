@@ -16,35 +16,26 @@ document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("registrationForm");
 
     // =====================================
-    // LOAD REGISTRATION DATA
+    // LOAD AND SAVE REGISTRATIONS
     // =====================================
 
     function getRegistrations() {
-
         try {
-            return JSON.parse(
-                localStorage.getItem(STORAGE_KEY)
-            ) || [];
+            const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            return Array.isArray(data) ? data : [];
         } catch (error) {
             console.error("Unable to load registrations", error);
             return [];
         }
-
     }
 
     let registrations = getRegistrations();
 
-    // =====================================
-    // SAVE REGISTRATION DATA
-    // =====================================
-
     function saveRegistrations() {
-
         localStorage.setItem(
             STORAGE_KEY,
             JSON.stringify(registrations)
         );
-
     }
 
     // =====================================
@@ -53,54 +44,42 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateDashboard() {
 
-        const total = registrations.length;
+        const counts = {
+            studentCount: registrations.length,
+            adminTotal: registrations.length,
+            webCraftCount: registrations.filter(
+                item => item.event === "Web Craft"
+            ).length,
+            quizCount: registrations.filter(
+                item => item.event === "Tech Quiz"
+            ).length,
+            culturalCount: registrations.filter(
+                item => item.event === "Cultural Fest"
+            ).length
+        };
 
-        const webCraft = registrations.filter(
-            item => item.event === "Web Craft"
-        ).length;
-
-        const quiz = registrations.filter(
-            item => item.event === "Tech Quiz"
-        ).length;
-
-        const cultural = registrations.filter(
-            item => item.event === "Cultural Fest"
-        ).length;
-
-        document.getElementById("studentCount").textContent = total;
-
-        document.getElementById("adminTotal").textContent = total;
-
-        document.getElementById("webCraftCount").textContent = webCraft;
-
-        document.getElementById("quizCount").textContent = quiz;
-
-        document.getElementById("culturalCount").textContent = cultural;
-
+        Object.entries(counts).forEach(function ([id, value]) {
+            const element = document.getElementById(id);
+            if (element) element.textContent = value;
+        });
     }
 
     // =====================================
-    // SCROLL TO EVENTS
+    // PAGE NAVIGATION
     // =====================================
 
     window.scrollToEvents = function () {
-
-        document.getElementById("events").scrollIntoView({
-            behavior: "smooth"
-        });
-
+        const section = document.getElementById("events");
+        if (section) {
+            section.scrollIntoView({ behavior: "smooth" });
+        }
     };
 
-    // =====================================
-    // SCROLL TO REGISTRATION
-    // =====================================
-
     window.scrollToRegister = function () {
-
-        document.getElementById("register").scrollIntoView({
-            behavior: "smooth"
-        });
-
+        const section = document.getElementById("register");
+        if (section) {
+            section.scrollIntoView({ behavior: "smooth" });
+        }
     };
 
     // =====================================
@@ -111,14 +90,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const eventSelect = document.getElementById("event");
 
-        if (validEvents.includes(eventName)) {
-
+        if (eventSelect && validEvents.includes(eventName)) {
             eventSelect.value = eventName;
-
         }
 
         window.scrollToRegister();
-
     };
 
     // =====================================
@@ -126,64 +102,179 @@ document.addEventListener("DOMContentLoaded", function () {
     // =====================================
 
     window.closePopup = function () {
-
         const popup = document.getElementById("welcomePopup");
 
         if (popup) {
             popup.style.display = "none";
         }
-
     };
 
     // =====================================
-    // SUCCESS NOTIFICATION
+    // CONFETTI CELEBRATION
+    // =====================================
+
+    function createConfetti(container) {
+
+        const colors = [
+            "#ff3b5c",
+            "#ffd43b",
+            "#28c76f",
+            "#36a2eb",
+            "#a855f7",
+            "#ff8c42",
+            "#ffffff",
+            "#d4ad55"
+        ];
+
+        const totalPieces = 110;
+
+        for (let i = 0; i < totalPieces; i++) {
+
+            const piece = document.createElement("span");
+
+            piece.className = "kmg-confetti-piece";
+
+            piece.style.left = "50%";
+            piece.style.top = "43%";
+            piece.style.backgroundColor =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 100 + Math.random() * 300;
+
+            const x = Math.cos(angle) * distance;
+            const y = Math.sin(angle) * distance + 180;
+
+            piece.style.setProperty("--confetti-x", x + "px");
+            piece.style.setProperty("--confetti-y", y + "px");
+            piece.style.setProperty(
+                "--confetti-rotate",
+                (Math.random() * 1000 - 500) + "deg"
+            );
+
+            piece.style.animationDelay =
+                (Math.random() * 0.45) + "s";
+
+            piece.style.animationDuration =
+                (1.8 + Math.random() * 1.5) + "s";
+
+            container.appendChild(piece);
+
+            setTimeout(function () {
+                piece.remove();
+            }, 4000);
+        }
+    }
+
+    // =====================================
+    // FULL-SCREEN SUCCESS POPUP
     // =====================================
 
     function showSuccessMessage(name, eventName) {
 
-        const message = document.createElement("div");
+        // Remove any old success popup
+        const oldPopup = document.getElementById("kmgSuccessPopup");
+        if (oldPopup) oldPopup.remove();
 
-        message.className = "success-popup";
+        const overlay = document.createElement("div");
+        overlay.id = "kmgSuccessPopup";
+        overlay.className = "kmg-success-overlay";
 
-        const icon = document.createElement("div");
-        icon.className = "success-icon";
-        icon.textContent = "✓";
+        const confettiLayer = document.createElement("div");
+        confettiLayer.className = "kmg-confetti-layer";
 
-        const content = document.createElement("div");
-
-        const heading = document.createElement("strong");
-        heading.textContent = "Registration Successful!";
-
-        const paragraph = document.createElement("p");
-        paragraph.textContent =
-            name + ", you are registered for " + eventName + ".";
+        const modal = document.createElement("div");
+        modal.className = "kmg-success-modal";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-labelledby", "kmgSuccessTitle");
 
         const closeButton = document.createElement("button");
-        closeButton.textContent = "×";
+        closeButton.className = "kmg-success-close";
         closeButton.type = "button";
-        closeButton.setAttribute("aria-label", "Close notification");
+        closeButton.textContent = "×";
+        closeButton.setAttribute("aria-label", "Close");
 
-        closeButton.addEventListener("click", function () {
-            message.remove();
+        const celebration = document.createElement("div");
+        celebration.className = "kmg-celebration-icon";
+        celebration.textContent = "🎉";
+
+        const smallTitle = document.createElement("div");
+        smallTitle.className = "kmg-success-label";
+        smallTitle.textContent = "KMG COLLEGE EVENTS";
+
+        const heading = document.createElement("h2");
+        heading.id = "kmgSuccessTitle";
+        heading.textContent = "Registration Successful!";
+
+        const congratulations = document.createElement("h3");
+        congratulations.className = "kmg-congratulations";
+        congratulations.textContent = "Congratulations, " + name + "!";
+
+        const message = document.createElement("p");
+        message.className = "kmg-success-message";
+        message.textContent =
+            "You have successfully registered for " + eventName + ".";
+
+        const eventBadge = document.createElement("div");
+        eventBadge.className = "kmg-success-event";
+        eventBadge.textContent = "Event: " + eventName;
+
+        const doneButton = document.createElement("button");
+        doneButton.className = "kmg-success-done";
+        doneButton.type = "button";
+        doneButton.textContent = "Done ✓";
+
+        function closeSuccessPopup() {
+            overlay.classList.add("kmg-success-closing");
+
+            setTimeout(function () {
+                overlay.remove();
+            }, 300);
+        }
+
+        closeButton.addEventListener("click", closeSuccessPopup);
+        doneButton.addEventListener("click", closeSuccessPopup);
+
+        overlay.addEventListener("click", function (event) {
+            if (event.target === overlay) {
+                closeSuccessPopup();
+            }
         });
 
-        content.appendChild(heading);
-        content.appendChild(paragraph);
+        modal.appendChild(closeButton);
+        modal.appendChild(celebration);
+        modal.appendChild(smallTitle);
+        modal.appendChild(heading);
+        modal.appendChild(congratulations);
+        modal.appendChild(message);
+        modal.appendChild(eventBadge);
+        modal.appendChild(doneButton);
 
-        message.appendChild(icon);
-        message.appendChild(content);
-        message.appendChild(closeButton);
+        overlay.appendChild(confettiLayer);
+        overlay.appendChild(modal);
 
-        document.body.appendChild(message);
+        document.body.appendChild(overlay);
 
-        setTimeout(function () {
+        // Start colourful paper blast
+        createConfetti(confettiLayer);
 
-            if (message.parentElement) {
-                message.remove();
-            }
+        // Focus the Done button for keyboard accessibility
+        doneButton.focus();
+    }
 
-        }, 5000);
+    // =====================================
+    // FORM MESSAGE
+    // =====================================
 
+    function showFormMessage(message, isSuccess) {
+
+        const messageElement = document.getElementById("formMessage");
+
+        if (!messageElement) return;
+
+        messageElement.textContent = message;
+        messageElement.style.color = isSuccess ? "#15803d" : "#dc2626";
     }
 
     // =====================================
@@ -196,83 +287,107 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            // GET STUDENT DETAILS
+            // GET ALL SEVEN STUDENT DETAILS
 
-            const name = document.getElementById("name").value.trim();
+            const name =
+                document.getElementById("name").value.trim();
 
-            const email = document.getElementById("email").value.trim();
+            const registerNumber =
+                document.getElementById("registerNumber").value.trim();
+
+            const phone =
+                document.getElementById("phone").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
 
             const department =
                 document.getElementById("department").value;
+
+            const studyYear =
+                document.getElementById("studyYear").value;
 
             const selectedEvent =
                 document.getElementById("event").value;
 
             // VALIDATION
 
-            if (!name) {
-                alert("Please enter your full name.");
+            if (!/^[A-Za-z .'-]{2,80}$/.test(name)) {
+                showFormMessage("Please enter a valid full name.", false);
                 return;
             }
 
-            if (!email) {
-                alert("Please enter your email address.");
+            if (!/^[A-Za-z0-9/-]{3,30}$/.test(registerNumber)) {
+                showFormMessage("Please enter a valid register number.", false);
+                return;
+            }
+
+            if (!/^[6-9][0-9]{9}$/.test(phone)) {
+                showFormMessage("Please enter a valid 10-digit mobile number.", false);
                 return;
             }
 
             const emailInput = document.getElementById("email");
 
-            if (!emailInput.checkValidity()) {
-                alert("Please enter a valid email address.");
+            if (!emailInput.checkValidity() || !email) {
+                showFormMessage("Please enter a valid email address.", false);
                 return;
             }
 
             if (!department) {
-                alert("Please select your department.");
+                showFormMessage("Please select your department.", false);
+                return;
+            }
+
+            if (!studyYear) {
+                showFormMessage("Please select your year of study.", false);
                 return;
             }
 
             if (!validEvents.includes(selectedEvent)) {
-                alert("Please select a valid event.");
+                showFormMessage("Please select a valid event.", false);
                 return;
             }
 
             // PREVENT DUPLICATE REGISTRATION
-            // Same email cannot register twice for one event.
 
             const alreadyRegistered = registrations.some(function (item) {
 
+                const sameEmail =
+                    item.email &&
+                    item.email.toLowerCase() === email.toLowerCase();
+
+                const sameRegisterNumber =
+                    item.registerNumber &&
+                    item.registerNumber.toLowerCase() ===
+                    registerNumber.toLowerCase();
+
                 return (
-                    item.email.toLowerCase() === email.toLowerCase() &&
+                    (sameEmail || sameRegisterNumber) &&
                     item.event === selectedEvent
                 );
-
             });
 
             if (alreadyRegistered) {
-
-                alert("You have already registered for this event.");
-
+                showFormMessage(
+                    "You have already registered for this event.",
+                    false
+                );
                 return;
-
             }
 
             // CREATE REGISTRATION RECORD
 
             const newRegistration = {
-
                 id: Date.now(),
-
                 name: name,
-
+                registerNumber: registerNumber,
+                phone: phone,
                 email: email,
-
                 department: department,
-
+                studyYear: studyYear,
                 event: selectedEvent,
-
                 date: new Date().toLocaleString("en-IN")
-
             };
 
             // SAVE REGISTRATION
@@ -280,33 +395,33 @@ document.addEventListener("DOMContentLoaded", function () {
             registrations.push(newRegistration);
 
             try {
-
                 saveRegistrations();
-
             } catch (error) {
-
                 registrations.pop();
 
-                alert("Unable to save registration. Please try again.");
+                showFormMessage(
+                    "Unable to save registration. Please try again.",
+                    false
+                );
 
+                console.error("Save error:", error);
                 return;
-
             }
 
             // UPDATE DASHBOARD
 
             updateDashboard();
 
-            // SHOW SUCCESS MESSAGE
+            // CLEAR FORM MESSAGE AND FORM
+
+            showFormMessage("", true);
+            form.reset();
+
+            // SHOW FULL-SCREEN CONFETTI CELEBRATION
 
             showSuccessMessage(name, selectedEvent);
 
-            // CLEAR FORM
-
-            form.reset();
-
         });
-
     }
 
     // =====================================
