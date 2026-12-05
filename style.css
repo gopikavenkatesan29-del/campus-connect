@@ -1496,3 +1496,132 @@ footer p {
         min-height: auto;
     }
 }
+
+/* ==================================
+   KMG PREMIUM EVENT CARDS
+================================== */
+
+.events-section {
+    padding: 70px 8%;
+    background: #f4f6fb;
+}
+
+.events-section .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+.events-section .event-card,
+.events-section .premium-event-card {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #c49a3a;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.events-section .event-card:hover,
+.events-section .premium-event-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.13);
+}
+
+.events-section .event-card h3,
+.events-section .premium-event-card h3 {
+    color: #101b35;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.events-section .event-card p,
+.events-section .premium-event-card p {
+    color: #596579;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.events-section .event-tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: #eef1fa;
+    color: #263d70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.events-section .event-meta {
+    padding: 15px;
+    margin: 12px 0;
+    background: #f5f7fb;
+    border-radius: 10px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.events-section .event-status {
+    color: #a07825;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 8px 0 18px;
+}
+
+.events-section .event-register-btn {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding: 13px 16px;
+    background: #14213d;
+    color: #ffffff;
+    border: 1px solid #c49a3a;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.events-section .event-register-btn:hover {
+    background: #c49a3a;
+    color: #101b35;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .events-section .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .events-section {
+        padding: 45px 5%;
+    }
+
+    .events-section .events-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .events-section .event-card,
+    .events-section .premium-event-card {
+        padding: 22px;
+    }
+}
