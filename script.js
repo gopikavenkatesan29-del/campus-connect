@@ -145,50 +145,62 @@ document.addEventListener("DOMContentLoaded", function () {
     // CONFETTI CELEBRATION
     // =====================================
 
-    function createConfetti(container) {
+   
+function createConfetti(container) {
 
-        const colors = [
-            "#ff3b5c",
-            "#ffd43b",
-            "#28c76f",
-            "#36a2eb",
-            "#a855f7",
-            "#ff8c42",
-            "#ffffff",
-            "#d4ad55"
-        ];
+    const colors = [
+        "#ff1744",
+        "#ffd700",
+        "#00e676",
+        "#00b0ff",
+        "#d500f9",
+        "#ff9100",
+        "#ffffff",
+        "#ff4081"
+    ];
 
-        const totalPieces = 110;
+    // Three blast locations:
+    // Left side, right side and success card centre
+    const blastPoints = [
+        { x: 5, y: 45, count: 45 },
+        { x: 95, y: 45, count: 45 },
+        { x: 50, y: 43, count: 70 }
+    ];
 
-        for (let i = 0; i < totalPieces; i++) {
+    blastPoints.forEach(function (origin) {
+
+        for (let i = 0; i < origin.count; i++) {
 
             const piece = document.createElement("span");
 
             piece.className = "kmg-confetti-piece";
 
-            piece.style.left = "50%";
-            piece.style.top = "43%";
+            piece.style.left = origin.x + "%";
+            piece.style.top = origin.y + "%";
+
             piece.style.backgroundColor =
                 colors[Math.floor(Math.random() * colors.length)];
 
+            // Different directions for every paper piece
             const angle = Math.random() * Math.PI * 2;
-            const distance = 100 + Math.random() * 300;
+            const distance = 120 + Math.random() * 400;
 
             const x = Math.cos(angle) * distance;
-            const y = Math.sin(angle) * distance + 180;
+            const y = Math.sin(angle) * distance;
 
             piece.style.setProperty("--confetti-x", x + "px");
             piece.style.setProperty("--confetti-y", y + "px");
+
             piece.style.setProperty(
                 "--confetti-rotate",
-                (Math.random() * 1000 - 500) + "deg"
+                (Math.random() * 1200 - 600) + "deg"
             );
 
             piece.style.animationDelay =
-                (Math.random() * 0.45) + "s";
+                (Math.random() * 0.5) + "s";
 
             piece.style.animationDuration =
-                (1.8 + Math.random() * 1.5) + "s";
+                (2 + Math.random() * 1.5) + "s";
 
             container.appendChild(piece);
 
@@ -196,7 +208,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 piece.remove();
             }, 4000);
         }
-    }
+    });
+}
 
     // =====================================
     // FULL-SCREEN SUCCESS POPUP
