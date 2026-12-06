@@ -1,4 +1,17 @@
+// =====================================
+// SUPABASE DATABASE CONNECTION
+// =====================================
 
+const SUPABASE_URL = "https://fmlpjthfxdjedodlolmz.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_S06OeXytG1DsvZvHI7Rgtg_7kJ3Y0tS";
+
+
+// =====================================
+// KMG COLLEGE EVENT MANAGEMENT SYSTEM
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================
