@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
             return Array.isArray(data) ? data : [];
         } catch (error) {
-            console.error("Unable to load registrations", error);
+            console.error("Unable to load registrations:", error);
             return [];
         }
     }
@@ -47,12 +47,15 @@ document.addEventListener("DOMContentLoaded", function () {
         const counts = {
             studentCount: registrations.length,
             adminTotal: registrations.length,
+
             webCraftCount: registrations.filter(
                 item => item.event === "Web Craft"
             ).length,
+
             quizCount: registrations.filter(
                 item => item.event === "Tech Quiz"
             ).length,
+
             culturalCount: registrations.filter(
                 item => item.event === "Cultural Fest"
             ).length
@@ -60,25 +63,42 @@ document.addEventListener("DOMContentLoaded", function () {
 
         Object.entries(counts).forEach(function ([id, value]) {
             const element = document.getElementById(id);
-            if (element) element.textContent = value;
+
+            if (element) {
+                element.textContent = value;
+            }
         });
     }
 
     // =====================================
-    // PAGE NAVIGATION
+    // PAGE NAVIGATION - HOME BUTTONS
     // =====================================
 
     window.scrollToEvents = function () {
+
         const section = document.getElementById("events");
+
         if (section) {
-            section.scrollIntoView({ behavior: "smooth" });
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        } else {
+            console.error("Events section not found!");
         }
     };
 
     window.scrollToRegister = function () {
+
         const section = document.getElementById("register");
+
         if (section) {
-            section.scrollIntoView({ behavior: "smooth" });
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        } else {
+            console.error("Registration section not found!");
         }
     };
 
@@ -97,127 +117,116 @@ document.addEventListener("DOMContentLoaded", function () {
         window.scrollToRegister();
     };
 
+    // =====================================
+    // WELCOME POPUP CONTROL
+    // =====================================
 
- 
+    function removeWelcomePopup() {
 
-// =====================================
-// WELCOME POPUP CONTROL
-// =====================================
+        const popup = document.getElementById("welcomePopup");
 
-function removeWelcomePopup() {
-    const popup = document.getElementById("welcomePopup");
+        if (popup) {
+            popup.style.display = "none";
+        }
 
-    if (popup) {
-        popup.remove();
+        document.body.style.overflow = "auto";
     }
 
-    document.body.style.overflow = "auto";
-}
-
-// CLOSE BUTTON
-window.closePopup = function () {
-    sessionStorage.setItem("kmgWelcomeClosed", "yes");
-    removeWelcomePopup();
-};
-
-// EXPLORE EVENTS BUTTON
-const exploreButton = document.getElementById("welcomeExploreBtn");
-
-if (exploreButton) {
-    exploreButton.addEventListener("click", function () {
+    window.closePopup = function () {
 
         sessionStorage.setItem("kmgWelcomeClosed", "yes");
 
         removeWelcomePopup();
+    };
 
-        const eventsSection = document.getElementById("events");
+    // WELCOME POPUP EXPLORE BUTTON
 
-        if (eventsSection) {
-            eventsSection.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        } else {
-            console.error("Events section not found!");
-        }
-    });
-}
+    const exploreButton = document.getElementById("welcomeExploreBtn");
 
-// CHECK PREVIOUS VISIT
-if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
-    removeWelcomePopup();
-}
+    if (exploreButton) {
 
+        exploreButton.addEventListener("click", function () {
+
+            sessionStorage.setItem("kmgWelcomeClosed", "yes");
+
+            removeWelcomePopup();
+
+            window.scrollToEvents();
+
+        });
+    }
+
+    // CHECK PREVIOUS VISIT
+
+    if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
+        removeWelcomePopup();
+    }
 
     // =====================================
     // CONFETTI CELEBRATION
     // =====================================
 
-   
-function createConfetti(container) {
+    function createConfetti(container) {
 
-    const colors = [
-        "#ff1744",
-        "#ffd700",
-        "#00e676",
-        "#00b0ff",
-        "#d500f9",
-        "#ff9100",
-        "#ffffff",
-        "#ff4081"
-    ];
+        const colors = [
+            "#ff1744",
+            "#ffd700",
+            "#00e676",
+            "#00b0ff",
+            "#d500f9",
+            "#ff9100",
+            "#ffffff",
+            "#ff4081"
+        ];
 
-    // Three blast locations:
-    // Left side, right side and success card centre
-    const blastPoints = [
-        { x: 5, y: 45, count: 45 },
-        { x: 95, y: 45, count: 45 },
-        { x: 50, y: 43, count: 70 }
-    ];
+        const blastPoints = [
+            { x: 5, y: 45, count: 45 },
+            { x: 95, y: 45, count: 45 },
+            { x: 50, y: 43, count: 70 }
+        ];
 
-    blastPoints.forEach(function (origin) {
+        blastPoints.forEach(function (origin) {
 
-        for (let i = 0; i < origin.count; i++) {
+            for (let i = 0; i < origin.count; i++) {
 
-            const piece = document.createElement("span");
+                const piece = document.createElement("span");
 
-            piece.className = "kmg-confetti-piece";
+                piece.className = "kmg-confetti-piece";
 
-            piece.style.left = origin.x + "%";
-            piece.style.top = origin.y + "%";
+                piece.style.left = origin.x + "%";
+                piece.style.top = origin.y + "%";
 
-            piece.style.backgroundColor =
-                colors[Math.floor(Math.random() * colors.length)];
+                piece.style.backgroundColor =
+                    colors[Math.floor(Math.random() * colors.length)];
 
-            // Different directions for every paper piece
-            const angle = Math.random() * Math.PI * 2;
-            const distance = 120 + Math.random() * 400;
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 120 + Math.random() * 400;
 
-            const x = Math.cos(angle) * distance;
-            const y = Math.sin(angle) * distance;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
 
-            piece.style.setProperty("--confetti-x", x + "px");
-            piece.style.setProperty("--confetti-y", y + "px");
+                piece.style.setProperty("--confetti-x", x + "px");
+                piece.style.setProperty("--confetti-y", y + "px");
 
-            piece.style.setProperty(
-                "--confetti-rotate",
-                (Math.random() * 1200 - 600) + "deg"
-            );
+                piece.style.setProperty(
+                    "--confetti-rotate",
+                    (Math.random() * 1200 - 600) + "deg"
+                );
 
-            piece.style.animationDelay =
-                (Math.random() * 0.5) + "s";
+                piece.style.animationDelay =
+                    (Math.random() * 0.5) + "s";
 
-            piece.style.animationDuration =
-                (2 + Math.random() * 1.5) + "s";
+                piece.style.animationDuration =
+                    (2 + Math.random() * 1.5) + "s";
 
-            container.appendChild(piece);
+                container.appendChild(piece);
 
-            setTimeout(function () {
-                piece.remove();
-            }, 4000);
-        }
-    });
-}
+                setTimeout(function () {
+                    piece.remove();
+                }, 4000);
+            }
+        });
+    }
 
     // =====================================
     // FULL-SCREEN SUCCESS POPUP
@@ -225,9 +234,11 @@ function createConfetti(container) {
 
     function showSuccessMessage(name, eventName) {
 
-        // Remove any old success popup
         const oldPopup = document.getElementById("kmgSuccessPopup");
-        if (oldPopup) oldPopup.remove();
+
+        if (oldPopup) {
+            oldPopup.remove();
+        }
 
         const overlay = document.createElement("div");
         overlay.id = "kmgSuccessPopup";
@@ -238,6 +249,7 @@ function createConfetti(container) {
 
         const modal = document.createElement("div");
         modal.className = "kmg-success-modal";
+
         modal.setAttribute("role", "dialog");
         modal.setAttribute("aria-modal", "true");
         modal.setAttribute("aria-labelledby", "kmgSuccessTitle");
@@ -279,6 +291,7 @@ function createConfetti(container) {
         doneButton.textContent = "Done ✓";
 
         function closeSuccessPopup() {
+
             overlay.classList.add("kmg-success-closing");
 
             setTimeout(function () {
@@ -290,6 +303,7 @@ function createConfetti(container) {
         doneButton.addEventListener("click", closeSuccessPopup);
 
         overlay.addEventListener("click", function (event) {
+
             if (event.target === overlay) {
                 closeSuccessPopup();
             }
@@ -309,10 +323,8 @@ function createConfetti(container) {
 
         document.body.appendChild(overlay);
 
-        // Start colourful paper blast
         createConfetti(confettiLayer);
 
-        // Focus the Done button for keyboard accessibility
         doneButton.focus();
     }
 
@@ -324,10 +336,14 @@ function createConfetti(container) {
 
         const messageElement = document.getElementById("formMessage");
 
-        if (!messageElement) return;
+        if (!messageElement) {
+            return;
+        }
 
         messageElement.textContent = message;
-        messageElement.style.color = isSuccess ? "#15803d" : "#dc2626";
+
+        messageElement.style.color =
+            isSuccess ? "#15803d" : "#dc2626";
     }
 
     // =====================================
@@ -339,8 +355,6 @@ function createConfetti(container) {
         form.addEventListener("submit", function (event) {
 
             event.preventDefault();
-
-            // GET ALL SEVEN STUDENT DETAILS
 
             const name =
                 document.getElementById("name").value.trim();
@@ -363,46 +377,63 @@ function createConfetti(container) {
             const selectedEvent =
                 document.getElementById("event").value;
 
-            // VALIDATION
+            // NAME VALIDATION
 
             if (!/^[A-Za-z .'-]{2,80}$/.test(name)) {
                 showFormMessage("Please enter a valid full name.", false);
                 return;
             }
 
+            // REGISTER NUMBER VALIDATION
+
             if (!/^[A-Za-z0-9/-]{3,30}$/.test(registerNumber)) {
                 showFormMessage("Please enter a valid register number.", false);
                 return;
             }
 
+            // PHONE VALIDATION
+
             if (!/^[6-9][0-9]{9}$/.test(phone)) {
-                showFormMessage("Please enter a valid 10-digit mobile number.", false);
+                showFormMessage(
+                    "Please enter a valid 10-digit mobile number.",
+                    false
+                );
                 return;
             }
+
+            // EMAIL VALIDATION
 
             const emailInput = document.getElementById("email");
 
-            if (!emailInput.checkValidity() || !email) {
+            if (!email || !emailInput.checkValidity()) {
                 showFormMessage("Please enter a valid email address.", false);
                 return;
             }
+
+            // DEPARTMENT VALIDATION
 
             if (!department) {
                 showFormMessage("Please select your department.", false);
                 return;
             }
 
+            // STUDY YEAR VALIDATION
+
             if (!studyYear) {
                 showFormMessage("Please select your year of study.", false);
                 return;
             }
+
+            // EVENT VALIDATION
 
             if (!validEvents.includes(selectedEvent)) {
                 showFormMessage("Please select a valid event.", false);
                 return;
             }
 
+            // =====================================
             // PREVENT DUPLICATE REGISTRATION
+            // =====================================
 
             const alreadyRegistered = registrations.some(function (item) {
 
@@ -422,14 +453,18 @@ function createConfetti(container) {
             });
 
             if (alreadyRegistered) {
+
                 showFormMessage(
                     "You have already registered for this event.",
                     false
                 );
+
                 return;
             }
 
+            // =====================================
             // CREATE REGISTRATION RECORD
+            // =====================================
 
             const newRegistration = {
                 id: Date.now(),
@@ -448,8 +483,11 @@ function createConfetti(container) {
             registrations.push(newRegistration);
 
             try {
+
                 saveRegistrations();
+
             } catch (error) {
+
                 registrations.pop();
 
                 showFormMessage(
@@ -458,6 +496,7 @@ function createConfetti(container) {
                 );
 
                 console.error("Save error:", error);
+
                 return;
             }
 
@@ -465,12 +504,13 @@ function createConfetti(container) {
 
             updateDashboard();
 
-            // CLEAR FORM MESSAGE AND FORM
+            // RESET FORM
 
             showFormMessage("", true);
+
             form.reset();
 
-            // SHOW FULL-SCREEN CONFETTI CELEBRATION
+            // SUCCESS POPUP
 
             showSuccessMessage(name, selectedEvent);
 
@@ -485,67 +525,6 @@ function createConfetti(container) {
 
 });
 
-/* FULL SCREEN CONFETTI LAYER */
-.kmg-confetti-layer {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 99999;
-}
-
-/* COLOURFUL PAPER PIECES */
-.kmg-confetti-piece {
-    position: absolute;
-    width: 10px;
-    height: 16px;
-    display: block;
-    opacity: 1;
-    border-radius: 2px;
-    pointer-events: none;
-
-    animation-name: kmg-confetti-blast;
-    animation-timing-function: cubic-bezier(.15, .65, .35, 1);
-    animation-fill-mode: forwards;
-}
-
-/* BLAST ANIMATION */
-@keyframes kmg-confetti-blast {
-    0% {
-        transform: translate(0, 0) rotate(0deg) scale(1);
-        opacity: 1;
-    }
-
-    70% {
-        opacity: 1;
-    }
-
-    100% {
-        transform:
-            translate(var(--confetti-x), var(--confetti-y))
-            rotate(var(--confetti-rotate))
-            scale(0.7);
-        opacity: 0;
-    }
-}
-
 // =====================================
-// EXPLORE EVENTS BUTTON
+// END OF KMG COLLEGE EVENT MANAGEMENT
 // =====================================
-
-function scrollToEvents() {
-    const eventsSection = document.getElementById("events");
-
-    if (eventsSection) {
-        eventsSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    } else {
-        alert("Events section not found!");
-    }
-}
-
-window.scrollToEvents = scrollToEvents;
