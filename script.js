@@ -531,3 +531,21 @@ function createConfetti(container) {
     }
 }
 
+// =====================================
+// EXPLORE EVENTS BUTTON
+// =====================================
+
+function scrollToEvents() {
+    const eventsSection = document.getElementById("events");
+
+    if (eventsSection) {
+        eventsSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    } else {
+        alert("Events section not found!");
+    }
+}
+
+window.scrollToEvents = scrollToEvents;
