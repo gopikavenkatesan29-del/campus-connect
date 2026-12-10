@@ -12,7 +12,6 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_S06OeXytG1DsvZvHI7Rgtg_7kJ3Y0tS
 // =====================================
 
 document.addEventListener("DOMContentLoaded", function () {
-document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================
     // KMG COLLEGE EVENT MANAGEMENT SYSTEM
