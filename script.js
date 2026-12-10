@@ -372,64 +372,44 @@ if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
         messageElement.style.color =
             isSuccess ? "#15803d" : "#dc2626";
     }
-
+    
     // =====================================
-    // REGISTRATION FORM
+    // REGISTRATION FORM - SUPABASE DATABASE
     // =====================================
 
     if (form) {
 
-        form.addEventListener("submit", function (event) {
+        form.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
-            const name =
-                document.getElementById("name").value.trim();
-
-            const registerNumber =
-                document.getElementById("registerNumber").value.trim();
-
-            const phone =
-                document.getElementById("phone").value.trim();
-
-            const email =
-                document.getElementById("email").value.trim();
-
-            const department =
-                document.getElementById("department").value;
-
-            const studyYear =
-                document.getElementById("studyYear").value;
-
-            const selectedEvent =
-                document.getElementById("event").value;
+            const name = document.getElementById("name").value.trim();
+            const registerNumber = document.getElementById("registerNumber").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const department = document.getElementById("department").value;
+            const studyYear = document.getElementById("studyYear").value;
+            const selectedEvent = document.getElementById("event").value;
 
             // NAME VALIDATION
-
             if (!/^[A-Za-z .'-]{2,80}$/.test(name)) {
                 showFormMessage("Please enter a valid full name.", false);
                 return;
             }
 
             // REGISTER NUMBER VALIDATION
-
             if (!/^[A-Za-z0-9/-]{3,30}$/.test(registerNumber)) {
                 showFormMessage("Please enter a valid register number.", false);
                 return;
             }
 
             // PHONE VALIDATION
-
             if (!/^[6-9][0-9]{9}$/.test(phone)) {
-                showFormMessage(
-                    "Please enter a valid 10-digit mobile number.",
-                    false
-                );
+                showFormMessage("Please enter a valid 10-digit mobile number.", false);
                 return;
             }
 
             // EMAIL VALIDATION
-
             const emailInput = document.getElementById("email");
 
             if (!email || !emailInput.checkValidity()) {
@@ -437,26 +417,106 @@ if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
                 return;
             }
 
-            // DEPARTMENT VALIDATION
-
-            if (!department) {
-                showFormMessage("Please select your department.", false);
+            if (!department || !studyYear) {
+                showFormMessage("Please complete all required fields.", false);
                 return;
             }
-
-            // STUDY YEAR VALIDATION
-
-            if (!studyYear) {
-                showFormMessage("Please select your year of study.", false);
-                return;
-            }
-
-            // EVENT VALIDATION
 
             if (!validEvents.includes(selectedEvent)) {
                 showFormMessage("Please select a valid event.", false);
                 return;
             }
+
+            // PREVENT MULTIPLE CLICKS
+            const submitButton = form.querySelector('button[type="submit"]');
+
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Submitting...";
+            }
+
+            showFormMessage("Saving your registration...", true);
+
+            try {
+
+                // SEND DATA TO SUPABASE
+                const { error } = await db
+                    .from("registrations")
+                    .insert({
+                        name: name,
+                        register_number: registerNumber,
+                        phone: phone,
+                        email: email.toLowerCase(),
+                        department: department,
+                        study_year: studyYear,
+                        event: selectedEvent
+                    });
+
+                // CHECK DATABASE ERROR
+                if (error) {
+
+                    console.error("Supabase error:", error);
+
+                    if (error.code === "23505") {
+                        showFormMessage(
+                            "You have already registered for this event.",
+                            false
+                        );
+                    } else {
+                        showFormMessage(
+                            "Registration failed. Please try again.",
+                            false
+                        );
+                    }
+
+                    return;
+                }
+
+                // DATABASE SAVE SUCCESSFUL
+                registrations.push({
+                    id: Date.now(),
+                    name: name,
+                    registerNumber: registerNumber,
+                    phone: phone,
+                    email: email,
+                    department: department,
+                    studyYear: studyYear,
+                    event: selectedEvent,
+                    date: new Date().toLocaleString("en-IN")
+                });
+
+                updateDashboard();
+
+                showFormMessage("", true);
+
+                form.reset();
+
+                showSuccessMessage(name, selectedEvent);
+
+            } catch (error) {
+
+                console.error("Registration error:", error);
+
+                showFormMessage(
+                    "Unable to connect to the database. Please try again.",
+                    false
+                );
+
+            } finally {
+
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Complete Registration →";
+                }
+
+            }
+
+        });
+
+    }
+
+
+  
 
             // =====================================
             // PREVENT DUPLICATE REGISTRATION
