@@ -129,43 +129,51 @@ document.addEventListener("DOMContentLoaded", function () {
         window.scrollToRegister();
     };
 
+    
     // =====================================
-    // WELCOME POPUP CONTROL
+    // WELCOME POPUP CONTROL - FIXED
     // =====================================
+
+    const welcomePopup = document.getElementById("welcomePopup");
+    const exploreButton = document.getElementById("welcomeExploreBtn");
 
     function removeWelcomePopup() {
-
-        const popup = document.getElementById("welcomePopup");
-
-        if (popup) {
-            popup.style.display = "none";
+        if (welcomePopup) {
+            welcomePopup.style.display = "none";
         }
 
         document.body.style.overflow = "auto";
     }
 
     window.closePopup = function () {
-
         sessionStorage.setItem("kmgWelcomeClosed", "yes");
-
         removeWelcomePopup();
     };
 
-    // WELCOME POPUP EXPLORE BUTTON
-
-    const exploreButton = document.getElementById("welcomeExploreBtn");
-
+    // EXPLORE EVENTS BUTTON
     if (exploreButton) {
-
         exploreButton.addEventListener("click", function () {
 
             sessionStorage.setItem("kmgWelcomeClosed", "yes");
 
             removeWelcomePopup();
 
-            window.scrollToEvents();
+            const eventsSection = document.getElementById("events");
 
+            if (eventsSection) {
+                eventsSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
         });
+    } else {
+        console.error("Welcome Explore button not found!");
+    }
+
+    // CHECK PREVIOUS VISIT
+    if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
+        removeWelcomePopup();
     }
 
     // CHECK PREVIOUS VISIT
