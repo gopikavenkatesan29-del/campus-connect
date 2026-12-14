@@ -612,3 +612,46 @@ document.addEventListener("DOMContentLoaded", function () {
 // =====================================
 // END OF KMG COLLEGE EVENT MANAGEMENT
 // =====================================
+
+// =====================================
+// KMG WELCOME POPUP - DIRECT BUTTON FIX
+// =====================================
+
+window.closePopup = function () {
+
+    const popup = document.getElementById("welcomePopup");
+
+    if (popup) {
+        popup.style.display = "none";
+    }
+
+    document.body.style.overflow = "auto";
+};
+
+
+window.exploreEvents = function () {
+
+    // Close welcome popup
+    window.closePopup();
+
+    // Find Events section
+    const eventsSection = document.getElementById("events");
+
+    if (eventsSection) {
+
+        setTimeout(function () {
+
+            eventsSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }, 200);
+
+    } else {
+
+        alert("Events section not found. Please check your HTML.");
+
+    }
+
+};
