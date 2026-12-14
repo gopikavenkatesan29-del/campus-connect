@@ -133,61 +133,58 @@ document.addEventListener("DOMContentLoaded", function () {
         window.scrollToRegister();
     };
 
-  
-// =====================================
-// KMG WELCOME POPUP FUNCTIONALITY
-// =====================================
 
-const welcomePopup = document.getElementById("welcomePopup");
-const welcomeExploreBtn = document.getElementById("welcomeExploreBtn");
+    // =====================================
+    // KMG WELCOME POPUP - BUTTON FIX
+    // =====================================
 
-// CLOSE POPUP
-function hideWelcomePopup() {
+    const welcomePopup = document.getElementById("welcomePopup");
 
+
+    // SHOW POPUP
     if (welcomePopup) {
-        welcomePopup.style.display = "none";
+        welcomePopup.style.display = "flex";
+        document.body.style.overflow = "hidden";
     }
 
-    document.body.style.overflow = "auto";
-}
 
-// CLOSE BUTTON
-window.closePopup = function () {
+    // HIDE POPUP
+    function hideWelcomePopup() {
 
-    sessionStorage.setItem("kmgWelcomeClosed", "yes");
+        if (welcomePopup) {
+            welcomePopup.style.display = "none";
+        }
 
-    hideWelcomePopup();
-};
+        document.body.style.overflow = "auto";
+    }
 
-// EXPLORE EVENTS BUTTON
-if (welcomeExploreBtn) {
 
-    welcomeExploreBtn.addEventListener("click", function () {
+    // CLOSE BUTTON
+    window.closePopup = function () {
+        hideWelcomePopup();
+    };
 
-        sessionStorage.setItem("kmgWelcomeClosed", "yes");
+
+    // EXPLORE EVENTS BUTTON
+    window.exploreEvents = function () {
 
         hideWelcomePopup();
 
         const eventsSection = document.getElementById("events");
 
         if (eventsSection) {
+
             eventsSection.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
             });
+
+        } else {
+            console.error("Events section with id='events' was not found.");
         }
 
-    });
+    };
 
-}
-
-// CHECK IF POPUP WAS ALREADY CLOSED
-if (sessionStorage.getItem("kmgWelcomeClosed") === "yes") {
-
-    hideWelcomePopup();
-
-}
-  
   
     // =====================================
     // CONFETTI CELEBRATION
