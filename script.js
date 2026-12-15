@@ -532,3 +532,34 @@ window.exploreEvents = function () {
     }
 
 };
+
+window.exploreEvents = function () {
+
+    const popup = document.getElementById("welcomePopup");
+
+    // Close welcome popup
+    if (popup) {
+        popup.style.display = "none";
+    }
+
+    // Enable page scrolling
+    document.body.style.overflow = "auto";
+    document.documentElement.style.overflow = "auto";
+
+    // Scroll to Events section
+    setTimeout(function () {
+
+        const eventsSection = document.getElementById("events");
+
+        if (eventsSection) {
+            eventsSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        } else {
+            console.error("Events section not found!");
+        }
+
+    }, 200);
+
+};
