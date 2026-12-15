@@ -602,3 +602,35 @@ window.closeWelcomePopup = function () {
     }, 800);
 
 };
+
+// =====================================
+// KMG WELCOME POPUP - FINAL FIX
+// =====================================
+
+window.addEventListener("load", function () {
+
+    const popup = document.getElementById("welcomePopup");
+
+    if (!popup) return;
+
+    popup.style.display = "flex";
+    document.body.style.overflow = "hidden";
+
+});
+
+window.closeWelcomePopup = function () {
+
+    const popup = document.getElementById("welcomePopup");
+
+    if (!popup) return;
+
+    popup.classList.add("welcome-hide");
+
+    document.body.style.overflow = "auto";
+
+    setTimeout(function () {
+        popup.style.display = "none";
+    }, 800);
+
+};
+
