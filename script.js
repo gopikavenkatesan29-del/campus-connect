@@ -17,10 +17,6 @@ const db = window.supabase.createClient(
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
-    // KMG COLLEGE EVENT MANAGEMENT SYSTEM
-    // =====================================
-
     const STORAGE_KEY = "kmgRegistrations";
 
     const validEvents = [
@@ -511,13 +507,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
-
-
-  
-
-            // =====================================
-            // PREVENT DUPLICATE REGISTRATION
-            // =====================================
+ // =====================================
+ // PREVENT DUPLICATE REGISTRATION
+// =====================================
 
             const alreadyRegistered = registrations.some(function (item) {
 
