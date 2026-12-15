@@ -1033,7 +1033,7 @@ footer p {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(5, 12, 30, 0.96);
+    background: rgba(5, 12, 30, 0.75);
     backdrop-filter: blur(12px);
     opacity: 1;
     visibility: visible;
