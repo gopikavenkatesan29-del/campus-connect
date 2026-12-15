@@ -1665,3 +1665,14 @@ footer p {
         opacity: 0;
     }
 }
+/* KMG WELCOME POPUP FINAL FIX */
+
+.welcome-popup {
+    cursor: pointer;
+}
+
+.welcome-popup.welcome-hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
