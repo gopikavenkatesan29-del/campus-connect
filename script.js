@@ -130,56 +130,32 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
 
-    // =====================================
-    // KMG WELCOME POPUP - BUTTON FIX
-    // =====================================
+// =====================================
+// KMG CLICK TO CLOSE WELCOME POPUP
+// =====================================
 
-    const welcomePopup = document.getElementById("welcomePopup");
+document.addEventListener("DOMContentLoaded", function () {
 
+    const popup = document.getElementById("welcomePopup");
 
-    // SHOW POPUP
-    if (welcomePopup) {
-        welcomePopup.style.display = "flex";
-        document.body.style.overflow = "hidden";
-    }
+    if (!popup) return;
 
+    document.body.style.overflow = "hidden";
 
-    // HIDE POPUP
-    function hideWelcomePopup() {
+    popup.addEventListener("click", function () {
 
-        if (welcomePopup) {
-            welcomePopup.style.display = "none";
-        }
+        popup.classList.add("welcome-hide");
 
         document.body.style.overflow = "auto";
-    }
 
+        setTimeout(function () {
+            popup.style.display = "none";
+        }, 800);
 
-    // CLOSE BUTTON
-    window.closePopup = function () {
-        hideWelcomePopup();
-    };
+    });
 
+});
 
-    // EXPLORE EVENTS BUTTON
-    window.exploreEvents = function () {
-
-        hideWelcomePopup();
-
-        const eventsSection = document.getElementById("events");
-
-        if (eventsSection) {
-
-            eventsSection.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-        } else {
-            console.error("Events section with id='events' was not found.");
-        }
-
-    };
 
   
     // =====================================
