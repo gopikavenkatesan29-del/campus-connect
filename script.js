@@ -130,34 +130,6 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
 
-// =====================================
-// KMG CLICK TO CLOSE WELCOME POPUP
-// =====================================
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const popup = document.getElementById("welcomePopup");
-
-    if (!popup) return;
-
-    document.body.style.overflow = "hidden";
-
-    popup.addEventListener("click", function () {
-
-        popup.classList.add("welcome-hide");
-
-        document.body.style.overflow = "auto";
-
-        setTimeout(function () {
-            popup.style.display = "none";
-        }, 800);
-
-    });
-
-});
-
-
-  
     // =====================================
     // CONFETTI CELEBRATION
     // =====================================
@@ -584,8 +556,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+
 // =====================================
-// KMG WELCOME POPUP - BACKGROUND LOCK
+// KMG COLLEGE WELCOME POPUP
 // =====================================
 
 window.addEventListener("load", function () {
@@ -594,11 +567,17 @@ window.addEventListener("load", function () {
 
     if (!popup) return;
 
+    // Show popup when website loads
     popup.style.display = "flex";
+
+    // Prevent background scrolling
     document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
 
 });
+
+// =====================================
+// CLOSE WELCOME POPUP
+// =====================================
 
 window.closeWelcomePopup = function () {
 
@@ -606,13 +585,34 @@ window.closeWelcomePopup = function () {
 
     if (!popup) return;
 
-    popup.classList.add("welcome-hide");
+    // Hide popup
+    popup.style.display = "none";
 
-    document.body.style.overflow = "";
-    document.documentElement.style.overflow = "";
+    // Allow homepage scrolling
+    document.body.style.overflow = "auto";
 
-    setTimeout(function () {
+};
+
+// =====================================
+// EXPLORE EVENTS BUTTON
+// =====================================
+
+window.exploreEvents = function () {
+
+    const popup = document.getElementById("welcomePopup");
+
+    if (popup) {
         popup.style.display = "none";
-    }, 800);
+    }
+
+    document.body.style.overflow = "auto";
+
+    const eventsSection = document.getElementById("events");
+
+    if (eventsSection) {
+        eventsSection.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
 
 };
