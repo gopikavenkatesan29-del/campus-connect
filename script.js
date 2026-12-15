@@ -393,25 +393,31 @@ document.addEventListener("DOMContentLoaded", function () {
                         event: selectedEvent
                     });
 
-                // CHECK DATABASE ERROR
-                if (error) {
+                
+ // CHECK DATABASE ERROR
+ if (error) {
 
-                    console.error("Supabase error:", error);
+     console.error("Supabase error:", error);
 
-                    if (error.code === "23505") {
-                        showFormMessage(
-                            "You have already registered for this event.",
-                            false
-                        );
-                    } else {
-                        showFormMessage(
-                            "Registration failed. Please try again.",
-                            false
-                        );
-                    }
+     if (error.code === "23505") {
 
-                    return;
-                }
+         showFormMessage(
+             "You have already registered for this event.",
+             false
+         );
+
+     } else {
+
+         showFormMessage(
+             "Database Error: " + error.message,
+             false
+         );
+
+     }
+
+     return;
+ }
+
 
                 // DATABASE SAVE SUCCESSFUL
                 registrations.push({
