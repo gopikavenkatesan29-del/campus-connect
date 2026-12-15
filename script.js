@@ -582,28 +582,23 @@ document.addEventListener("DOMContentLoaded", function () {
 // =====================================
 
 
+
 // =====================================
-// KMG AUTOMATIC WELCOME POPUP
+// KMG WELCOME POPUP - CLICK TO CLOSE
 // =====================================
 
-document.addEventListener("DOMContentLoaded", function () {
+window.closeWelcomePopup = function () {
 
     const popup = document.getElementById("welcomePopup");
 
     if (!popup) return;
 
-    document.body.style.overflow = "hidden";
+    popup.classList.add("welcome-hide");
+
+    document.body.style.overflow = "auto";
 
     setTimeout(function () {
+        popup.style.display = "none";
+    }, 800);
 
-        popup.classList.add("welcome-hide");
-
-        document.body.style.overflow = "auto";
-
-        setTimeout(function () {
-            popup.style.display = "none";
-        }, 800);
-
-    }, 3500);
-
-});
+};
