@@ -1675,4 +1675,19 @@ footer p {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+}html.welcome-open,
+body.welcome-open {
+    overflow: hidden !important;
+}
+
+#welcomePopup {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+}
+
+#welcomePopup.welcome-hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
