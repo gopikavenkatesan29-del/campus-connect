@@ -1033,7 +1033,7 @@ footer p {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(5, 12, 30, 0.75);
+  background: rgba(5, 12, 30, 0.35);
     backdrop-filter: blur(12px);
     opacity: 1;
     visibility: visible;
@@ -1048,7 +1048,7 @@ footer p {
     background: linear-gradient(145deg, #101d3b, #071126);
     border: 1px solid rgba(212, 175, 55, 0.6);
     border-radius: 22px;
-    box-shadow: 0 0 45px rgba(212, 175, 55, 0.2);
+   box-shadow: 0 0 30px rgba(212, 175, 55, 0.12);
     animation: welcomeAppear 1s ease;
 }
 
